@@ -9,6 +9,7 @@ const lessonRoutes = require('./routes/lessonRoutes')
 const documentRoutes = require('./routes/documentRoutes')
 const enrollmentRoutes = require('./routes/enrollmentRoutes')
 const progressRoutes = require('./routes/progressRoutes')
+const aiRoutes = require('./routes/aiRoutes')
 
 const app = express()
 const PORT = process.env.PORT || 5000
@@ -21,6 +22,7 @@ app.use('/api', lessonRoutes)
 app.use('/api', documentRoutes)
 app.use('/api/enrollments', enrollmentRoutes)
 app.use('/api', progressRoutes)
+app.use('/api', aiRoutes)
 
 app.get('/', (req, res) => {
   res.send('API running')
