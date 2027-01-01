@@ -3,12 +3,24 @@ require('dotenv').config()
 const cors = require('cors')
 const express = require('express')
 const connectDB = require('./config/db')
+const authRoutes = require('./routes/authRoutes')
+const courseRoutes = require('./routes/courseRoutes')
+const lessonRoutes = require('./routes/lessonRoutes')
+const documentRoutes = require('./routes/documentRoutes')
+const enrollmentRoutes = require('./routes/enrollmentRoutes')
+const progressRoutes = require('./routes/progressRoutes')
 
 const app = express()
 const PORT = process.env.PORT || 5000
 
 app.use(cors())
 app.use(express.json())
+app.use('/api/auth', authRoutes)
+app.use('/api/courses', courseRoutes)
+app.use('/api', lessonRoutes)
+app.use('/api', documentRoutes)
+app.use('/api/enrollments', enrollmentRoutes)
+app.use('/api', progressRoutes)
 
 app.get('/', (req, res) => {
   res.send('API running')
