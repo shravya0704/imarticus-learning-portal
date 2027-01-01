@@ -12,6 +12,19 @@ const enrollmentSchema = new mongoose.Schema(
       ref: 'Course',
       required: true,
     },
+    applicantName: String,
+    phone: String,
+    educationLevel: {
+      type: String,
+      enum: [
+        'high-school',
+        'undergraduate',
+        'graduate',
+        'postgraduate',
+        'working-professional',
+        'other',
+      ],
+    },
     status: {
       type: String,
       enum: ['applied', 'active'],
